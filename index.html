@@ -12,7 +12,7 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PageLayout - 同人誌・冊子制作のための台割管理ツール</title>
+  <title>PageLayout - ページごとにメッセージ・資料・ラベルで共有できる、同人誌・冊子制作ツール</title>
   
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0f1d' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpolygon points='50,18 82,50 50,82 18,50' fill='%2338bdf8'/%3E%3C/svg%3E">
 
@@ -189,17 +189,48 @@
 
     .card-modal-overlay { position: absolute; inset: 0; background: rgba(30,41,59,.55); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; border-radius: 12px; }
     .card-modal-overlay.active { display: flex; }
-    .card-modal-box { background: #fbfaf7; border-radius: 14px; padding: 18px; max-width: 520px; width: 100%; box-shadow: 0 30px 60px rgba(0,0,0,.3); }
+    .card-modal-box { background: #fbfaf7; border-radius: 14px; padding: 18px; max-width: 900px; width: 100%; max-height: 100%; overflow-y: auto; box-shadow: 0 30px 60px rgba(0,0,0,.3); text-align: left; }
     .card-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .card-modal-tag { font-size: 12.5px; font-weight: bold; color: #232323; background: #eeece6; padding: 4px 10px; border-radius: 20px; }
     .card-modal-tag b { color: var(--primary); }
     .card-modal-close { background: none; border: none; font-size: 22px; color: #6f6b62; cursor: pointer; line-height: 1; }
     .card-modal-body { display: flex; align-items: center; gap: 10px; }
+    .card-modal-layout { display: flex; gap: 20px; align-items: flex-start; }
+    .card-modal-left { flex: 1 1 52%; min-width: 0; }
+    .card-modal-side { flex: 1 1 48%; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 12px; color: #232323; }
     .card-modal-frame { flex: 1; min-width: 0; border: 2px dashed #c7c2b3; border-radius: 8px; overflow: hidden; aspect-ratio: 1/1; background: #fff; }
     .card-modal-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .card-modal-arrow { background: #fff; border: 1px solid #d8d4c9; width: 34px; height: 34px; border-radius: 50%; font-size: 14px; cursor: pointer; flex-shrink: 0; color: #232323; }
     .card-modal-arrow:hover { border-color: var(--primary); color: var(--primary); }
     .card-modal-filename { text-align: center; margin-top: 10px; font-size: 11px; color: #6f6b62; }
+
+    /* 実アプリの「カードの詳細編集」右パネルを模した、ラベル／添付／メモ／コメントの見本 */
+    .cm-field-label { font-size: 11px; font-weight: 700; color: #6f6b62; margin-bottom: 5px; }
+    .cm-labels { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .cm-chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 4px; }
+    .cm-chip.cat { background: #f1e6cb; color: #8a6a2a; }
+    .cm-chip.st-blue { background: #e3ebee; color: #2f4a5e; }
+    .cm-chip.st-red { background: #f5e2df; color: #a83e3e; }
+    .cm-chip.st-green { background: #e2ecdf; color: #3f6b4f; }
+    .cm-add { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 4px; border: 1px solid #d8d4c9; background: #fff; color: #6f6b62; }
+    .cm-attach { display: flex; flex-direction: column; gap: 5px; }
+    .cm-attach-item { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #d8d4c9; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; min-width: 0; }
+    .cm-attach-item span.nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .cm-memo { background: #fff; border: 1px solid #d8d4c9; border-radius: 6px; padding: 8px 10px; font-size: 11.5px; line-height: 1.6; min-height: 52px; }
+    .cm-thread { border-top: 1px solid #e3dfd3; padding-top: 10px; }
+    .cm-comment { display: flex; gap: 8px; margin-bottom: 8px; }
+    .cm-avatar { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .cm-bubble { background: #fff; border: 1px solid #e3dfd3; border-radius: 8px; padding: 6px 10px; font-size: 11.5px; line-height: 1.55; min-width: 0; }
+    .cm-bubble b { display: block; font-size: 10.5px; color: #6f6b62; margin-bottom: 1px; }
+    .cm-mention { color: var(--primary); font-weight: 700; }
+    .cm-input-row { display: flex; gap: 6px; }
+    .cm-input { flex: 1; min-width: 0; background: #fff; border: 1px solid #d8d4c9; border-radius: 6px; padding: 7px 10px; font-size: 11.5px; color: #9a978f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cm-send { background: #0079bf; color: #fff; border-radius: 6px; padding: 7px 14px; font-size: 11.5px; font-weight: 700; }
+    @media (max-width: 820px) {
+      .card-modal-overlay { align-items: flex-start; padding: 10px; }
+      .card-modal-layout { flex-direction: column; gap: 14px; }
+      .card-modal-left, .card-modal-side { flex: 1 1 auto; width: 100%; }
+    }
     @media (max-width: 480px) {
       .card-modal-box { padding: 12px; }
       .card-modal-arrow { width: 28px; height: 28px; font-size: 12px; }
@@ -550,9 +581,9 @@
 
   <!-- 1. メインヒーローエリア -->
   <section class="hero" id="top">
-    <span class="hero-badge" data-ja="同人誌・冊子制作のためのリアルタイム共同編集ツール" data-en="Real-Time Co-Editing for Doujinshi & Booklet Production">同人誌・冊子制作のためのリアルタイム共同編集ツール</span>
-    <h1 data-ja="ページ構成を、<br><span class=&quot;hl&quot;>チームでリアルタイムに。</span>" data-en="Your Page Layout,<br><span class=&quot;hl&quot;>Together in Real Time.</span>">ページ構成を、<br><span class="hl">チームでリアルタイムに。</span></h1>
-    <p data-ja="サークルメンバーと同時編集できるから、もう「誰かが古いファイルを見てる」は起きません。同人誌の台割管理も、これ一つで。" data-en="Edit together with your circle members at the same time — no more “someone's looking at an old file.” Doujinshi page layout management, all in one place.">サークルメンバーと同時編集できるから、もう「誰かが古いファイルを見てる」は起きません。<br>同人誌の台割管理も、これ一つで。</p>
+    <span class="hero-badge" data-ja="同人誌・冊子制作のためのページ管理ツール" data-en="Page Management for Doujinshi & Booklet Production">同人誌・冊子制作のためのページ管理ツール</span>
+    <h1 data-ja="ページごとに、メッセージも資料も。<br><span class=&quot;hl&quot;>ラベルで進捗がひと目でわかる。</span>" data-en="Messages and files on every page.<br><span class=&quot;hl&quot;>Labels show progress at a glance.</span>">ページごとに、メッセージも資料も。<br><span class="hl">ラベルで進捗がひと目でわかる。</span></h1>
+    <p data-ja="修正指示はページに直接書き込み、原稿や資料はページに添付、進み具合はラベルで色分け。メンバー全員が同じ画面をリアルタイムで見ながら、どのページで何が必要かを迷わず共有できます。" data-en="Write revision notes right on the page, attach manuscripts and references to it, and color-code progress with labels. Everyone sees the same screen in real time, so nobody has to guess what a page needs.">修正指示はページに直接書き込み、原稿や資料はページに添付、進み具合はラベルで色分け。<br>メンバー全員が同じ画面をリアルタイムで見ながら、どのページで何が必要かを迷わず共有できます。</p>
 
     <div class="hero-cta">
       <a href="https://app.p-layout.com" target="_blank" class="btn-main" data-ja="14日間無料で試す" data-en="Try Free for 14 Days">14日間無料で試す ➔</a>
@@ -566,7 +597,7 @@
     <p style="font-size:12.5px; color: var(--text-muted); margin-top:10px;" data-ja="社内報・IR資料などチームでのページ物制作にも、そのままご利用いただけます" data-en="Also great for team projects like internal newsletters and IR reports">社内報・IR資料などチームでのページ物制作にも、そのままご利用いただけます</p>
 
     <div class="hero-mockup-header-guide">
-      <span>この8ページの漫画も、実際にPageLayoutで台割管理しながら作りました</span>
+      <span>この8ページの漫画も、実際にPageLayoutでメッセージ・ラベルを付けながら作りました</span>
     </div>
 
     <!-- モックアップ（実際のアプリUIに準拠：サイドバー＋台割ボード） -->
@@ -758,12 +789,38 @@
               <span class="card-modal-tag">カードの詳細編集 <b id="cardModalLabel">表紙(H1)</b></span>
               <button type="button" class="card-modal-close" id="cardModalClose">×</button>
             </div>
-            <div class="card-modal-body">
-              <button type="button" class="card-modal-arrow" id="cardModalPrev">◀</button>
-              <div class="card-modal-frame"><img id="cardModalImg" src="" alt=""></div>
-              <button type="button" class="card-modal-arrow" id="cardModalNext">▶</button>
+            <div class="card-modal-layout">
+              <div class="card-modal-left">
+                <div class="card-modal-body">
+                  <button type="button" class="card-modal-arrow" id="cardModalPrev">◀</button>
+                  <div class="card-modal-frame"><img id="cardModalImg" src="" alt=""></div>
+                  <button type="button" class="card-modal-arrow" id="cardModalNext">▶</button>
+                </div>
+                <div class="card-modal-filename" id="cardModalFilename">manga-01.jpg</div>
+              </div>
+              <div class="card-modal-side">
+                <div>
+                  <div class="cm-field-label">ラベル</div>
+                  <div class="cm-labels" id="cmLabels"></div>
+                </div>
+                <div>
+                  <div class="cm-field-label">📎 添付ファイル・関連リンク</div>
+                  <div class="cm-attach" id="cmAttach"></div>
+                </div>
+                <div>
+                  <div class="cm-field-label">詳細メモ・指示事項</div>
+                  <div class="cm-memo" id="cmMemo"></div>
+                </div>
+                <div class="cm-thread">
+                  <div class="cm-field-label">💬 コメントスレッド</div>
+                  <div id="cmComments"></div>
+                  <div class="cm-input-row">
+                    <div class="cm-input">コメントを入力... ( @ユーザー名 で通知)</div>
+                    <div class="cm-send">送信</div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="card-modal-filename" id="cardModalFilename">manga-01.jpg</div>
           </div>
         </div>
       </div>
@@ -812,7 +869,50 @@
   <section class="features" id="features">
 
     <div class="features-grid">
-      <!-- 🌟 リアルタイム同時編集 -->
+      <div class="feature-card">
+        <div class="demo-viewport">
+          <div class="chat-demo-box">
+            <div class="chat-msg" style="background:var(--primary); color:#fff;" data-anim-ja="コメントを投稿" data-anim-en="Posted Comment">コメントを投稿</div>
+            <div class="chat-msg chat-msg-new" data-anim-ja="メールで即時通知" data-anim-en="Instant Email Notification">メールで即時通知</div>
+            <span class="attach-tag" style="background:var(--primary);" data-anim-ja="通知完了" data-anim-en="Notified">通知完了</span>
+          </div>
+        </div>
+        <div class="feature-text-col">
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>01 COMMENTS</div>
+        <h3 data-ja="ページごとに<span class=&quot;hl-feature&quot;>メッセージを残せる</span>、<br>指示も確認も、そのページの上で" data-en="Leave <span class=&quot;hl-feature&quot;>messages on each page</span>,<br>right where the work is">ページごとに<span class="hl-feature">メッセージを残せる</span>、<br>指示も確認も、そのページの上で</h3>
+        <p data-ja="修正指示や確認事項を、チャットではなく該当ページのカードに直接書き込み。相手にはメールで即通知されるので、「どのページの話？」「言った・聞いてない」がなくなります。" data-en="Write revision notes and questions directly on the page card. Teammates are notified by email instantly, so there is no more &quot;which page are you talking about?&quot;">修正指示や確認事項を、チャットではなく<br>該当ページのカードに直接書き込み。<br>相手にはメールで即通知されるので、<br>「どのページの話？」「言った・聞いてない」がなくなります。</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="demo-viewport">
+          <div class="drop-box">
+            <span class="file-icon">🖼️</span>
+            <div class="thumb-gen">
+              <span>PDF/JPG/PNG</span>
+              <span style="font-size: 9px; opacity: 0.85;" data-anim-ja="自動サムネイル" data-anim-en="Auto Thumbnail">自動サムネイル</span>
+            </div>
+          </div>
+        </div>
+        <div class="feature-text-col">
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>02 THUMBNAIL</div>
+        <h3 data-ja="ページごとに<span class=&quot;hl-feature&quot;>資料・原稿を添付</span>、<br>全体像もひと目で" data-en="Attach <span class=&quot;hl-feature&quot;>files to each page</span>,<br>see the whole book at a glance">ページごとに<span class="hl-feature">資料・原稿を添付</span>、<br>全体像もひと目で</h3>
+        <p data-ja="原稿・参考資料（PDF・JPG・PNG）をページのカードにドラッグ＆ドロップするだけ。サムネイルが自動生成され、どのページに何があるかを一覧で見渡せます。" data-en="Drag and drop manuscripts and reference files (PDF/JPG/PNG) onto a page card. Thumbnails are generated automatically so you can see what is on every page at a glance.">原稿・参考資料（PDF・JPG・PNG）を<br>ページのカードにドラッグ＆ドロップするだけ。<br>サムネイルが自動生成され、どのページに何があるかを<br>一覧で見渡せます。</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="demo-viewport">
+          <div class="card-tag-demo">
+            <div id="statusBadgeDemo" class="status-badge-anim" style="background:var(--primary);">一次確認</div>
+            <div style="font-size:10px; font-weight:bold; color:#1e293b;" data-anim-ja="1P 概要" data-anim-en="1P Intro">1P 概要</div>
+            <div style="flex:1; background:#f1f5f9; border-radius:4px;"></div>
+          </div>
+        </div>
+        <div class="feature-text-col">
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>03 PROGRESS</div>
+        <h3 data-ja="<span class=&quot;hl-feature&quot;>ラベルを貼るだけ</span>で、<br>どこが未完成かひと目でわかる" data-en="<span class=&quot;hl-feature&quot;>Stick a label</span> on a page,<br>see what is unfinished at a glance"><span class="hl-feature">ラベルを貼るだけ</span>で、<br>どこが未完成かひと目でわかる</h3>
+        <p data-ja="「作成中」「一次確認」「修正中」「承認済」などのステータスやカテゴリのラベルを各ページに貼れます。色分けされた一覧で、遅れているページを見落としません。" data-en="Attach status and category labels such as In Progress, 1st Review, Revision and Approved to each page. A color-coded overview makes sure no late page goes unnoticed.">「作成中」「一次確認」「修正中」「承認済」などの<br>ステータスやカテゴリのラベルを各ページに貼れます。<br>色分けされた一覧で、遅れているページを見落としません。</p>
+        </div>
+      </div>
       <div class="feature-card">
         <div class="demo-viewport">
           <div class="collab-wrapper-multi">
@@ -830,13 +930,11 @@
           </div>
         </div>
         <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>01 COLLABORATION</div>
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>04 COLLABORATION</div>
         <h3 data-ja="チームメンバーと<br><span class=&quot;hl-feature&quot;>リアルタイム同時編集</span>" data-en="<span class=&quot;hl-feature&quot;>Real-Time Co-Editing</span><br>with Your Team">チームメンバーと<br><span class="hl-feature">リアルタイム同時編集</span></h3>
         <p data-ja="絵担当・原稿担当が同じ台割を同時に見ながら作業できます。誰がどのページを進めているか、常に最新状態で把握できます。" data-en="Artists and writers can view and edit the same layout at the same time, always seeing the latest status of every page.">絵担当・原稿担当が同じ台割を同時に見ながら作業できます。<br>誰がどのページを進めているか、常に最新状態で把握できます。</p>
         </div>
       </div>
-
-      <!-- 🌟 一括ページ再構成 -->
       <div class="feature-card">
         <div class="demo-viewport">
           <div class="list-container">
@@ -845,13 +943,38 @@
           </div>
         </div>
         <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>02 PAGE SWAP</div>
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>05 PAGE SWAP</div>
         <h3 data-ja="締切直前のページ<br><span class=&quot;hl-feature&quot;>差し替えも一瞬</span>" data-en="Last-Minute Page<br><span class=&quot;hl-feature&quot;>Swaps in Seconds</span>">締切直前のページ<br><span class="hl-feature">差し替えも一瞬</span></h3>
         <p data-ja="ページ順の入れ替えはドラッグ＆ドロップだけ。入稿ギリギリの構成変更でも、ミスなくスムーズに完了します。" data-en="Reorder pages with a simple drag-and-drop. Handle last-minute changes before submission without mistakes.">ページ順の入れ替えはドラッグ＆ドロップだけ。<br>入稿ギリギリの構成変更でも、ミスなくスムーズに完了します。</p>
         </div>
       </div>
-
-      <!-- クラウドサーバー自動保存＆同期：12ページの台割でカーソルが自動でページ入れ替え＆プレビューを見せるデモ -->
+      <div class="feature-card">
+        <div class="demo-viewport">
+          <div class="flip-book-container">
+            <div class="flip-page page-leaf-2">3 P</div>
+            <div class="flip-page page-leaf-1">2 P</div>
+            <div class="flip-page" style="z-index: 0;">1 P</div>
+          </div>
+        </div>
+        <div class="feature-text-col">
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>06 PREVIEW</div>
+        <h3 data-ja="<span class=&quot;hl-feature&quot;>高解像度プレビュー</span>で<br>最終チェックをスムーズに" data-en="<span class=&quot;hl-feature&quot;>High-Precision Preview</span><br>Inspection"><span class="hl-feature">高解像度プレビュー</span>で<br>最終チェックをスムーズに</h3>
+        <p data-ja="詳細画面でデザイン原稿を拡大表示。実際の冊子をめくる感覚でページ遷移でき、社内検品や最終チェック作業を効率化します。" data-en="Enlarge design drafts in detail mode and flip through pages naturally for efficient internal quality checks.">詳細画面でデザイン原稿を拡大表示。<br>実際の冊子をめくる感覚でページ遷移でき、<br>社内検品や最終チェック作業を効率化します。</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="demo-viewport">
+          <div class="demo-book-wrapper">
+            <div class="demo-page-box page-left">1 P</div>
+            <div class="demo-page-box page-right">2 P</div>
+          </div>
+        </div>
+        <div class="feature-text-col">
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>07 BINDING</div>
+        <h3 data-ja="小説・漫画<br><span class=&quot;hl-feature&quot;>どちらの綴じ方向にも対応</span>" data-en="Supports<br><span class=&quot;hl-feature&quot;>Any Binding Direction</span>">小説・漫画<br><span class="hl-feature">どちらの綴じ方向にも対応</span></h3>
+        <p data-ja="縦書き小説の「右開き」、漫画・技術書の「左開き」をワンタップで切り替え。見開き配置も自動で最適化されます。" data-en="Switch between right-bound (novels) and left-bound (manga/technical books) layouts with one tap. Spread positioning is optimized automatically.">縦書き小説の「右開き」、漫画・技術書の「左開き」をワンタップで切り替え。<br>見開き配置も自動で最適化されます。</p>
+        </div>
+      </div>
       <div class="feature-card">
         <div class="demo-viewport">
           <div class="autosync-demo">
@@ -881,13 +1004,11 @@
           </div>
         </div>
         <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>03 AUTO-SYNC</div>
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>08 AUTO-SYNC</div>
         <h3 data-ja="クラウドサーバー<br><span class=&quot;hl-feature&quot;>自動保存＆同期</span>" data-en="Automatic Cloud<br><span class=&quot;hl-feature&quot;>Auto-Save & Sync</span>">クラウドサーバー<br><span class="hl-feature">自動保存＆同期</span></h3>
         <p data-ja="作業内容はすべてクラウドへ即時自動保存。保存忘れやデータ紛失の心配がなく、常に最新状態の構成案をチーム全体で共有可能です。" data-en="All changes are auto-saved to the cloud instantly. Never worry about losing data or manual save steps.">作業内容はすべてクラウドへ即時自動保存。<br>保存忘れやデータ紛失の心配がなく、<br>常に最新状態の構成案をチーム全体で共有可能です。</p>
         </div>
       </div>
-
-      <!-- 複数デバイス対応 -->
       <div class="feature-card">
         <div class="demo-viewport">
           <div class="device-demo-box">
@@ -901,13 +1022,11 @@
           </div>
         </div>
         <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>04 MULTI-DEVICE</div>
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>09 MULTI-DEVICE</div>
         <h3 data-ja="<span class=&quot;hl-feature&quot;>複数デバイス対応</span><br>（PC・タブレット）" data-en="<span class=&quot;hl-feature&quot;>Multi-Device Access</span><br>(PC & Tablet)"><span class="hl-feature">複数デバイス対応</span><br>（PC・タブレット）</h3>
         <p data-ja="同一アカウントでPCやタブレットからスムーズに閲覧・編集可能。オフィス、外出先、ミーティング場など環境を選ばず活用できます。" data-en="Access and edit seamlessly from PC or tablet with a single account anywhere, anytime.">同一アカウントでPCやタブレットからスムーズに閲覧・編集可能。<br>オフィス、外出先、ミーティング場など環境を選ばず活用できます。</p>
         </div>
       </div>
-
-      <!-- セキュリティ -->
       <div class="feature-card">
         <div class="demo-viewport">
           <div class="sec-demo-box">
@@ -922,90 +1041,9 @@
           </div>
         </div>
         <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>05 SECURITY</div>
+        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>10 SECURITY</div>
         <h3 data-ja="外部の人と共有しても<br><span class=&quot;hl-feature&quot;>安心の権限管理</span>" data-en="Share Externally with<br><span class=&quot;hl-feature&quot;>Peace of Mind</span>">外部の人と共有しても<br><span class="hl-feature">安心の権限管理</span></h3>
         <p data-ja="印刷所への確認依頼やゲスト参加のイラストレーターとの共有でも、招待したメンバーだけが中身を見られる仕組み。通信は暗号化され、Googleアカウントでのログインにも対応しているので、大切な原稿データを安心して外部と共有できます。" data-en="Invite a print shop or a guest illustrator without exposing anything else — only the people you invite can see the project. With encrypted connections and Google account login, you can safely share your work outside your core team.">印刷所への確認依頼やゲスト参加のイラストレーターとの共有でも、<br>招待したメンバーだけが中身を見られる仕組み。<br>通信は暗号化され、Googleアカウントでのログインにも対応しているので、<br>大切な原稿データを安心して外部と共有できます。</p>
-        </div>
-      </div>
-
-      <!-- コメント通知 -->
-      <div class="feature-card">
-        <div class="demo-viewport">
-          <div class="chat-demo-box">
-            <div class="chat-msg" style="background:var(--primary); color:#fff;" data-anim-ja="コメントを投稿" data-anim-en="Posted Comment">コメントを投稿</div>
-            <div class="chat-msg chat-msg-new" data-anim-ja="メールで即時通知" data-anim-en="Instant Email Notification">メールで即時通知</div>
-            <span class="attach-tag" style="background:var(--primary);" data-anim-ja="通知完了" data-anim-en="Notified">通知完了</span>
-          </div>
-        </div>
-        <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>06 COMMENTS</div>
-        <h3 data-ja="修正指示は<span class=&quot;hl-feature&quot;>コメントで即通知</span>、<br>返信漏れなし" data-en="<span class=&quot;hl-feature&quot;>Instant Comment Notifications</span>,<br>No Missed Replies">修正指示は<span class="hl-feature">コメントで即通知</span>、<br>返信漏れなし</h3>
-        <p data-ja="各ページに書き込まれた修正指示やコメントをメールで自動通知。「言った・聞いてない」を防ぎ、チーム内のやり取りがスムーズになります。" data-en="Get automatic email alerts whenever comments or revision notes are added to a page, so nothing slips through.">各ページに書き込まれた修正指示やコメントをメールで自動通知。<br>「言った・聞いてない」を防ぎ、<br>チーム内のやり取りがスムーズになります。</p>
-        </div>
-      </div>
-
-      <!-- 進捗可視化 -->
-      <div class="feature-card">
-        <div class="demo-viewport">
-          <div class="card-tag-demo">
-            <div id="statusBadgeDemo" class="status-badge-anim" style="background:var(--primary);">一次確認</div>
-            <div style="font-size:10px; font-weight:bold; color:#1e293b;" data-anim-ja="1P 概要" data-anim-en="1P Intro">1P 概要</div>
-            <div style="flex:1; background:#f1f5f9; border-radius:4px;"></div>
-          </div>
-        </div>
-        <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>07 PROGRESS</div>
-        <h3 data-ja="進捗ステータスの<span class=&quot;hl-feature&quot;>一律可視化</span>で<br>遅れを防止" data-en="Unified<br><span class=&quot;hl-feature&quot;>Progress Status Tracking</span>">進捗ステータスの<span class="hl-feature">一律可視化</span>で<br>遅れを防止</h3>
-        <p data-ja="「作成中」「一次確認」「修正中」「完了」「承認済」などのステータスタグで進捗状況を見える化。業務のボトルネックを素早く把握できます。" data-en="Visualize workflow status with tags like In Progress, 1st Review, Revision, Completed, and Approved.">「作成中」「一次確認」「修正中」「完了」「承認済」などの<br>ステータスタグで進捗状況を見える化。<br>業務のボトルネックを素早く把握できます。</p>
-        </div>
-      </div>
-
-      <!-- プレビュー拡大 -->
-      <div class="feature-card">
-        <div class="demo-viewport">
-          <div class="flip-book-container">
-            <div class="flip-page page-leaf-2">3 P</div>
-            <div class="flip-page page-leaf-1">2 P</div>
-            <div class="flip-page" style="z-index: 0;">1 P</div>
-          </div>
-        </div>
-        <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>08 PREVIEW</div>
-        <h3 data-ja="<span class=&quot;hl-feature&quot;>高解像度プレビュー</span>で<br>最終チェックをスムーズに" data-en="<span class=&quot;hl-feature&quot;>High-Precision Preview</span><br>Inspection"><span class="hl-feature">高解像度プレビュー</span>で<br>最終チェックをスムーズに</h3>
-        <p data-ja="詳細画面でデザイン原稿を拡大表示。実際の冊子をめくる感覚でページ遷移でき、社内検品や最終チェック作業を効率化します。" data-en="Enlarge design drafts in detail mode and flip through pages naturally for efficient internal quality checks.">詳細画面でデザイン原稿を拡大表示。<br>実際の冊子をめくる感覚でページ遷移でき、<br>社内検品や最終チェック作業を効率化します。</p>
-        </div>
-      </div>
-
-      <!-- 右開き/左開き -->
-      <div class="feature-card">
-        <div class="demo-viewport">
-          <div class="demo-book-wrapper">
-            <div class="demo-page-box page-left">1 P</div>
-            <div class="demo-page-box page-right">2 P</div>
-          </div>
-        </div>
-        <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>09 BINDING</div>
-        <h3 data-ja="小説・漫画<br><span class=&quot;hl-feature&quot;>どちらの綴じ方向にも対応</span>" data-en="Supports<br><span class=&quot;hl-feature&quot;>Any Binding Direction</span>">小説・漫画<br><span class="hl-feature">どちらの綴じ方向にも対応</span></h3>
-        <p data-ja="縦書き小説の「右開き」、漫画・技術書の「左開き」をワンタップで切り替え。見開き配置も自動で最適化されます。" data-en="Switch between right-bound (novels) and left-bound (manga/technical books) layouts with one tap. Spread positioning is optimized automatically.">縦書き小説の「右開き」、漫画・技術書の「左開き」をワンタップで切り替え。<br>見開き配置も自動で最適化されます。</p>
-        </div>
-      </div>
-
-      <!-- サムネイル生成 -->
-      <div class="feature-card">
-        <div class="demo-viewport">
-          <div class="drop-box">
-            <span class="file-icon">🖼️</span>
-            <div class="thumb-gen">
-              <span>PDF/JPG/PNG</span>
-              <span style="font-size: 9px; opacity: 0.85;" data-anim-ja="自動サムネイル" data-anim-en="Auto Thumbnail">自動サムネイル</span>
-            </div>
-          </div>
-        </div>
-        <div class="feature-text-col">
-        <div class="feature-eyebrow"><span class="eyebrow-dot"></span>10 THUMBNAIL</div>
-        <h3 data-ja="ファイルを置くだけで<br>全体像を<span class=&quot;hl-feature&quot;>視覚的に把握</span>" data-en="Instant<br><span class=&quot;hl-feature&quot;>Visual Document Map</span>">ファイルを置くだけで<br>全体像を<span class="hl-feature">視覚的に把握</span></h3>
-        <p data-ja="原稿・資料ファイル（PDF・JPG・PNG）をドラッグ＆ドロップするだけでサムネイルを自動生成。進行状況を一覧で一目瞭然にできます。" data-en="Drag and drop PDF/JPG/PNG documents to generate instant page thumbnails and visualize overall progress.">原稿・資料ファイル（PDF・JPG・PNG）をドラッグ＆ドロップするだけで<br>サムネイルを自動生成。進行状況を一覧で一目瞭然にできます。</p>
         </div>
       </div>
 
@@ -1235,14 +1273,46 @@
   <script>
     (function () {
       const cardPages = [
-        { img: "manga-assets-final/manga-01.jpg", label: "表紙(H1)" },
-        { img: "manga-assets-final/manga-02.jpg", label: "1P" },
-        { img: "manga-assets-final/manga-03.jpg", label: "2P" },
-        { img: "manga-assets-final/manga-04.jpg", label: "3P" },
-        { img: "manga-assets-final/manga-05.jpg", label: "4P" },
-        { img: "manga-assets-final/manga-06.jpg", label: "5P" },
-        { img: "manga-assets-final/manga-07.jpg", label: "6P" },
-        { img: "manga-assets-final/manga-08.jpg", label: "裏表紙(H4)" }
+        { img: "manga-assets-final/manga-01.jpg", label: "表紙(H1)",
+          labels: [["cat","画像"],["st-blue","校了"]],
+          files: ["📎 manga-01.jpg","🔗 表紙ラフ（Googleドライブ）"],
+          memo: "タイトル文字を少し大きく。入稿は4cフルカラーで。",
+          comments: [["A","#2f7bf5","Aさん","表紙のタイトル、もう少し大きくしたいです"],["B","#ff9f43","Bさん","<span class='cm-mention'>@Aさん</span> 修正版を上げました。確認お願いします"]] },
+        { img: "manga-assets-final/manga-02.jpg", label: "1P",
+          labels: [["cat","画像"],["st-red","修正中"]],
+          files: ["📎 manga-02.jpg"],
+          memo: "吹き出しの位置を右に寄せる。文字校正も忘れずに。",
+          comments: [["B","#ff9f43","Bさん","吹き出しが顔にかかってるので右へ寄せてください"],["A","#2f7bf5","Aさん","了解です、今夜直します"]] },
+        { img: "manga-assets-final/manga-03.jpg", label: "2P",
+          labels: [["cat","画像"],["st-blue","一次確認"]],
+          files: ["📎 manga-03.jpg","🔗 参考資料（Notion）"],
+          memo: "ここから物語が動くページ。セリフ量に注意。",
+          comments: [["A","#2f7bf5","Aさん","参考資料のリンクを貼りました"]] },
+        { img: "manga-assets-final/manga-04.jpg", label: "3P",
+          labels: [["cat","画像"],["st-green","承認済"]],
+          files: ["📎 manga-04.jpg"],
+          memo: "右開き・左開きの切り替えを説明するページ。",
+          comments: [["B","#ff9f43","Bさん","綴じ方向の説明、わかりやすくて良いと思います"],["A","#2f7bf5","Aさん","ありがとうございます！承認にしました"]] },
+        { img: "manga-assets-final/manga-05.jpg", label: "4P",
+          labels: [["cat","画像"],["st-blue","校了"]],
+          files: ["📎 manga-05.jpg"],
+          memo: "セキュリティの説明。招待制である点を強調。",
+          comments: [["B","#ff9f43","Bさん","このページはOKです"]] },
+        { img: "manga-assets-final/manga-06.jpg", label: "5P",
+          labels: [["cat","画像"],["st-red","修正中"]],
+          files: ["📎 manga-06.jpg","📎 キャラ設定.pdf"],
+          memo: "3人が別々の場所で作業しているシーン。服装の統一を確認。",
+          comments: [["A","#2f7bf5","Aさん","<span class='cm-mention'>@Bさん</span> 服の色だけ設定資料と合わせてください"]] },
+        { img: "manga-assets-final/manga-07.jpg", label: "6P",
+          labels: [["cat","画像"],["st-green","承認済"]],
+          files: ["📎 manga-07.jpg"],
+          memo: "ラストの『もう全部終わってる』。余白を広めに。",
+          comments: [["B","#ff9f43","Bさん","このコマ、一番好きです"]] },
+        { img: "manga-assets-final/manga-08.jpg", label: "裏表紙(H4)",
+          labels: [["cat","画像"],["st-blue","校了"]],
+          files: ["📎 manga-08.jpg","🔗 入稿指示書（PDF）"],
+          memo: "入稿指示書を添付済み。印刷所へ送る前に最終確認。",
+          comments: [["A","#2f7bf5","Aさん","入稿指示書を添付しました。最終チェックお願いします"],["B","#ff9f43","Bさん","確認しました。入稿OKです！"]] }
       ];
 
       const overlay = document.getElementById('cardModalOverlay');
@@ -1252,6 +1322,10 @@
       const closeBtn = document.getElementById('cardModalClose');
       const prevBtn = document.getElementById('cardModalPrev');
       const nextBtn = document.getElementById('cardModalNext');
+      const cmLabels = document.getElementById('cmLabels');
+      const cmAttach = document.getElementById('cmAttach');
+      const cmMemo = document.getElementById('cmMemo');
+      const cmComments = document.getElementById('cmComments');
       if (!overlay) return;
 
       let cardCurrent = 0;
@@ -1262,6 +1336,10 @@
         modalImg.alt = p.label;
         modalLabel.textContent = p.label;
         modalFilename.textContent = p.img.split('/').pop();
+        cmLabels.innerHTML = p.labels.map(l => '<span class="cm-chip ' + l[0] + '">' + l[1] + '</span>').join('') + '<span class="cm-add">+ ラベル追加</span>';
+        cmAttach.innerHTML = p.files.map(f => '<div class="cm-attach-item"><span class="nm">' + f + '</span></div>').join('');
+        cmMemo.textContent = p.memo;
+        cmComments.innerHTML = p.comments.map(c => '<div class="cm-comment"><div class="cm-avatar" style="background:' + c[1] + '">' + c[0] + '</div><div class="cm-bubble"><b>' + c[2] + '</b>' + c[3] + '</div></div>').join('');
       }
 
       function openModal(i) {
