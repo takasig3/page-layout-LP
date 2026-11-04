@@ -274,6 +274,27 @@
       .pricing-card { width: 100%; max-width: 340px; }
     }
 
+
+    /* 🌟 折り返し・横揺れ対策 */
+    html { overflow-x: hidden; }
+    body { max-width: 100%; }
+    .nb { display: inline-block; }
+    .hero h1 { text-wrap: balance; }
+    .hero p, .feature-card p, .feature-card h3 { text-wrap: pretty; }
+    section.features .features-grid { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 461px) { section.features .features-grid { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); } }
+    @media (min-width: 900px) { section.features .features-grid { grid-template-columns: minmax(0, 1fr); } }
+    .features-grid > *, .feature-card > *, .feature-text-col { min-width: 0; }
+    .feature-card, .feature-card h3, .feature-card p { overflow-wrap: anywhere; }
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 24px; line-height: 1.5; }
+      .feature-card { padding: 24px 18px; }
+      .feature-card h3 { font-size: 21px; }
+      .feature-card h3 .hl-feature { display: inline-block; }
+      .feature-card p br, .hero p br { display: none; }
+      .hero-mockup-header-guide { max-width: 100%; text-align: center; line-height: 1.5; }
+    }
+
     /* 🌟 こんなお悩みありませんか セクション */
     .worries { padding: 20px 4% 60px; }
     .worries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 900px; margin: 56px auto 0; }
@@ -582,8 +603,8 @@
   <!-- 1. メインヒーローエリア -->
   <section class="hero" id="top">
     <span class="hero-badge" data-ja="同人誌・冊子制作のためのページ管理ツール" data-en="Page Management for Doujinshi & Booklet Production">同人誌・冊子制作のためのページ管理ツール</span>
-    <h1 data-ja="ページごとに、メッセージも資料も。<br><span class=&quot;hl&quot;>ラベルで進捗がひと目でわかる。</span>" data-en="Messages and files on every page.<br><span class=&quot;hl&quot;>Labels show progress at a glance.</span>">ページごとに、メッセージも資料も。<br><span class="hl">ラベルで進捗がひと目でわかる。</span></h1>
-    <p data-ja="修正指示はページに直接書き込み、原稿や資料はページに添付、進み具合はラベルで色分け。メンバー全員が同じ画面をリアルタイムで見ながら、どのページで何が必要かを迷わず共有できます。" data-en="Write revision notes right on the page, attach manuscripts and references to it, and color-code progress with labels. Everyone sees the same screen in real time, so nobody has to guess what a page needs.">修正指示はページに直接書き込み、原稿や資料はページに添付、進み具合はラベルで色分け。<br>メンバー全員が同じ画面をリアルタイムで見ながら、どのページで何が必要かを迷わず共有できます。</p>
+    <h1 data-ja="<span class=&quot;nb&quot;>ページごとに、</span><span class=&quot;nb&quot;>メッセージも資料も。</span><br><span class=&quot;hl&quot;><span class=&quot;nb&quot;>ラベルで進捗が</span><span class=&quot;nb&quot;>ひと目でわかる。</span></span>" data-en="Messages and files on every page.<br><span class=&quot;hl&quot;>Labels show progress at a glance.</span>"><span class="nb">ページごとに、</span><span class="nb">メッセージも資料も。</span><br><span class="hl"><span class="nb">ラベルで進捗が</span><span class="nb">ひと目でわかる。</span></span></h1>
+    <p data-ja="修正指示はページに直接書き込み、原稿や資料はページに添付、進み具合はラベルで色分け。メンバー全員が同じ画面をリアルタイムで見ながら、どのページで何が必要かを迷わず共有できます。" data-en="Write revision notes right on the page, attach manuscripts and references to it, and color-code progress with labels. Everyone sees the same screen in real time, so nobody has to guess what a page needs."><span class="nb">修正指示はページに直接書き込み、</span><span class="nb">原稿や資料はページに添付、</span><span class="nb">進み具合はラベルで色分け。</span><br><span class="nb">メンバー全員が同じ画面を</span><span class="nb">リアルタイムで見ながら、</span><span class="nb">どのページで何が必要かを</span><span class="nb">迷わず共有できます。</span></p>
 
     <div class="hero-cta">
       <a href="https://app.p-layout.com" target="_blank" class="btn-main" data-ja="14日間無料で試す" data-en="Try Free for 14 Days">14日間無料で試す ➔</a>
@@ -594,10 +615,10 @@
       <span data-ja="技術書典" data-en="Tech Book Fest">技術書典</span>
       <span data-ja="コミケ入稿" data-en="Comiket Submission">コミケ入稿</span>
     </div>
-    <p style="font-size:12.5px; color: var(--text-muted); margin-top:10px;" data-ja="社内報・IR資料などチームでのページ物制作にも、そのままご利用いただけます" data-en="Also great for team projects like internal newsletters and IR reports">社内報・IR資料などチームでのページ物制作にも、そのままご利用いただけます</p>
+    <p style="font-size:12.5px; color: var(--text-muted); margin-top:10px;" data-ja="社内報・IR資料などチームでのページ物制作にも、そのままご利用いただけます" data-en="Also great for team projects like internal newsletters and IR reports"><span class="nb">社内報・IR資料など</span><span class="nb">チームでのページ物制作にも、</span><span class="nb">そのままご利用いただけます</span></p>
 
     <div class="hero-mockup-header-guide">
-      <span>この8ページの漫画も、実際にPageLayoutでメッセージ・ラベルを付けながら作りました</span>
+      <span><span class="nb">この8ページの漫画も、</span><span class="nb">実際にPageLayoutで</span><span class="nb">メッセージ・ラベルを</span><span class="nb">付けながら作りました</span></span>
     </div>
 
     <!-- モックアップ（実際のアプリUIに準拠：サイドバー＋台割ボード） -->
@@ -879,7 +900,7 @@
         </div>
         <div class="feature-text-col">
         <div class="feature-eyebrow"><span class="eyebrow-dot"></span>01 COMMENTS</div>
-        <h3 data-ja="ページごとに<span class=&quot;hl-feature&quot;>メッセージを残せる</span>、<br>指示も確認も、そのページの上で" data-en="Leave <span class=&quot;hl-feature&quot;>messages on each page</span>,<br>right where the work is">ページごとに<span class="hl-feature">メッセージを残せる</span>、<br>指示も確認も、そのページの上で</h3>
+        <h3 data-ja="ページごとに<span class=&quot;hl-feature&quot;>メッセージを残せる</span>、<br>指示も確認も、そのページの上で" data-en="Leave <span class=&quot;hl-feature&quot;>messages on each page</span>,<br>right where the work is">ページごとに<span class="hl-feature">メッセージを残せる</span>、<br><span class="nb">指示も確認も、</span><span class="nb">そのページの上で</span></h3>
         <p data-ja="修正指示や確認事項を、チャットではなく該当ページのカードに直接書き込み。相手にはメールで即通知されるので、「どのページの話？」「言った・聞いてない」がなくなります。" data-en="Write revision notes and questions directly on the page card. Teammates are notified by email instantly, so there is no more &quot;which page are you talking about?&quot;">修正指示や確認事項を、チャットではなく<br>該当ページのカードに直接書き込み。<br>相手にはメールで即通知されるので、<br>「どのページの話？」「言った・聞いてない」がなくなります。</p>
         </div>
       </div>
@@ -895,7 +916,7 @@
         </div>
         <div class="feature-text-col">
         <div class="feature-eyebrow"><span class="eyebrow-dot"></span>02 THUMBNAIL</div>
-        <h3 data-ja="ページごとに<span class=&quot;hl-feature&quot;>資料・原稿を添付</span>、<br>全体像もひと目で" data-en="Attach <span class=&quot;hl-feature&quot;>files to each page</span>,<br>see the whole book at a glance">ページごとに<span class="hl-feature">資料・原稿を添付</span>、<br>全体像もひと目で</h3>
+        <h3 data-ja="ページごとに<span class=&quot;hl-feature&quot;>資料・原稿を添付</span>、<br>全体像もひと目で" data-en="Attach <span class=&quot;hl-feature&quot;>files to each page</span>,<br>see the whole book at a glance">ページごとに<span class="hl-feature">資料・原稿を添付</span>、<br><span class="nb">全体像も</span><span class="nb">ひと目で</span></h3>
         <p data-ja="原稿・参考資料（PDF・JPG・PNG）をページのカードにドラッグ＆ドロップするだけ。サムネイルが自動生成され、どのページに何があるかを一覧で見渡せます。" data-en="Drag and drop manuscripts and reference files (PDF/JPG/PNG) onto a page card. Thumbnails are generated automatically so you can see what is on every page at a glance.">原稿・参考資料（PDF・JPG・PNG）を<br>ページのカードにドラッグ＆ドロップするだけ。<br>サムネイルが自動生成され、どのページに何があるかを<br>一覧で見渡せます。</p>
         </div>
       </div>
@@ -909,7 +930,7 @@
         </div>
         <div class="feature-text-col">
         <div class="feature-eyebrow"><span class="eyebrow-dot"></span>03 PROGRESS</div>
-        <h3 data-ja="<span class=&quot;hl-feature&quot;>ラベルを貼るだけ</span>で、<br>どこが未完成かひと目でわかる" data-en="<span class=&quot;hl-feature&quot;>Stick a label</span> on a page,<br>see what is unfinished at a glance"><span class="hl-feature">ラベルを貼るだけ</span>で、<br>どこが未完成かひと目でわかる</h3>
+        <h3 data-ja="<span class=&quot;hl-feature&quot;>ラベルを貼るだけ</span>で、<br>どこが未完成かひと目でわかる" data-en="<span class=&quot;hl-feature&quot;>Stick a label</span> on a page,<br>see what is unfinished at a glance"><span class="hl-feature">ラベルを貼るだけ</span>で、<br><span class="nb">どこが未完成か</span><span class="nb">ひと目でわかる</span></h3>
         <p data-ja="「作成中」「一次確認」「修正中」「承認済」などのステータスやカテゴリのラベルを各ページに貼れます。色分けされた一覧で、遅れているページを見落としません。" data-en="Attach status and category labels such as In Progress, 1st Review, Revision and Approved to each page. A color-coded overview makes sure no late page goes unnoticed.">「作成中」「一次確認」「修正中」「承認済」などの<br>ステータスやカテゴリのラベルを各ページに貼れます。<br>色分けされた一覧で、遅れているページを見落としません。</p>
         </div>
       </div>
